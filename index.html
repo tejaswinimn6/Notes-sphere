@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteSphere | Smart Notes Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION SECTION -->
+
+    <section id="authSection" class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>NoteSphere</h1>
+            <p>Your Smart Notes Management System</p>
+
+            <form id="authForm">
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" id="loginBtn">
+                    Login
+                </button>
+
+            </form>
+
+            <button type="button" id="signupBtn">
+                Create Account
+            </button>
+
+            <p class="forgot-password">
+                <a href="#" id="forgotPasswordBtn">
+                    Forgot Password?
+                </a>
+            </p>
+
+            <p id="authMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <div class="dashboard" id="dashboard" hidden>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>NoteSphere</h2>
+            </div>
+
+            <nav class="menu">
+
+                <a href="#" class="menu-item active" data-page="dashboard">
+                    Dashboard
+                </a>
+
+                <a href="#" class="menu-item" data-page="favorites">
+                    Favourite Notes
+                </a>
+
+                <a href="#" class="menu-item" data-page="all">
+                    All Notes
+                </a>
+
+            </nav>
+
+
+            <!-- CATEGORIES -->
+
+            <div class="categories">
+
+                <h3>Categories</h3>
+
+                <a href="#" class="menu-item" data-category="Personal">
+                    Personal
+                </a>
+
+                <a href="#" class="menu-item" data-category="College">
+                    College
+                </a>
+
+                <a href="#" class="menu-item" data-category="Work">
+                    Work
+                </a>
+
+                <a href="#" class="menu-item" data-category="Ideas">
+                    Ideas
+                </a>
+
+            </div>
+
+
+            <!-- USER PROFILE -->
+
+            <div class="profile">
+
+                <div class="profile-avatar" id="profileAvatar">
+                    U
+                </div>
+
+                <div class="profile-details">
+
+                    <h3>My Account</h3>
+
+                    <p id="profileEmail"></p>
+
+                    <p id="accountCreatedAt">
+                        Account information
+                    </p>
+
+                </div>
+
+                <button id="logoutBtn" class="logout-btn">
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="dashboard-header">
+
+                <div>
+                    <h1 id="collectionTitle">
+                        Your Collection
+                    </h1>
+
+                    <p>Organise your thoughts in one place.</p>
+                </div>
+
+                <button id="createBtn" class="create-btn">
+                    + Create New Note
+                </button>
+
+            </header>
+
+
+            <!-- SEARCH AND SORTING -->
+
+            <section class="notes-toolbar">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your notes..."
+                >
+
+                <select id="sortSelect">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="az">Title A–Z</option>
+                    <option value="za">Title Z–A</option>
+                </select>
+
+            </section>
+
+
+            <!-- NOTE COUNT -->
+
+            <div class="notes-heading">
+
+                <h2>Your Notes</h2>
+
+                <span id="noteCount">
+                    0 Notes
+                </span>
+
+            </div>
+
+
+            <!-- NOTES CONTAINER -->
+
+            <section id="notesContainer" class="notes-container">
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- CREATE / EDIT NOTE MODAL -->
+
+    <div id="noteModal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <h2 id="modalTitle">
+                Create New Note
+            </h2>
+
+            <form id="noteForm">
+
+                <input
+                    type="text"
+                    id="noteTitle"
+                    placeholder="Enter note title"
+                    required
+                >
+
+                <textarea
+                    id="noteContent"
+                    placeholder="Write your note here..."
+                    required
+                ></textarea>
+
+                <select id="noteCategory" required>
+
+                    <option value="Personal">Personal</option>
+                    <option value="College">College</option>
+                    <option value="Work">Work</option>
+                    <option value="Ideas">Ideas</option>
+
+                </select>
+
+                <div class="modal-actions">
+
+                    <button type="submit" id="saveNoteBtn">
+                        Save Note
+                    </button>
+
+                    <button type="button" id="cancelBtn">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- FIREBASE SDK -->
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+
+    <!-- FIREBASE CONFIGURATION -->
+
+    <script src="firebase.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
